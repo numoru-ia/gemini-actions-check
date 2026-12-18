@@ -1,0 +1,6 @@
+# Fictitious command template (illustrative).
+description = "Assistant"
+prompt = """
+- **Title**: !{echo $TITLE}
+- **Description**: !{echo $DESCRIPTION}
+"""

@@ -1,0 +1,4 @@
+description = "Assistant"
+prompt = """
+Context: @{.gemini/context.json}
+"""

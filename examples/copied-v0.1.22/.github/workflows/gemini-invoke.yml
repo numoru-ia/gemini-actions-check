@@ -1,0 +1,25 @@
+# Fictitious repository. Shape of a workflow copied before the May 2026 changes (illustrative,
+# trimmed; not a verbatim copy of any upstream file).
+name: 'gemini-invoke'
+on:
+  workflow_call:
+jobs:
+  invoke:
+    runs-on: 'ubuntu-latest'
+    permissions:
+      contents: 'read'
+      issues: 'write'
+    steps:
+      - name: 'Checkout Code'
+        uses: 'actions/checkout@v4'
+      - name: 'Log request'
+        run: |
+          echo "Request from issue"
+          echo "${{ github.event.issue.title }}"
+      - name: 'Run Gemini CLI'
+        uses: 'google-github-actions/run-gemini-cli@v0'
+        env:
+          TITLE: '${{ github.event.issue.title }}'
+          DESCRIPTION: '${{ github.event.issue.body }}'
+        with:
+          prompt: '/gemini-invoke'

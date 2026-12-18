@@ -1,0 +1,10 @@
+Gemini Actions Check
+Copyright 2026 Numoru
+
+This product includes software developed by Numoru (https://numoru.com).
+The repositories under examples/ are fictitious and contain no customer data or credentials; their
+workflows are illustrative shapes, not copies of upstream files.
+The checks come from the public advisory GHSA-g6vw-c6rx-j9ph (CVE-2026-85259) and the public pull
+requests it references, from google-github-actions/run-gemini-cli PRs #511, #512, #518 and #541, and
+from GitHub's documentation on script injections. This project is not affiliated with, endorsed by
+or sponsored by Google or GitHub.

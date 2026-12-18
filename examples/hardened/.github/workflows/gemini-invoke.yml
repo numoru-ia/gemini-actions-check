@@ -1,0 +1,26 @@
+# Fictitious repository with the hardening applied.
+name: 'gemini-invoke'
+on:
+  workflow_call:
+jobs:
+  invoke:
+    runs-on: 'ubuntu-latest'
+    permissions:
+      contents: 'read'
+      issues: 'write'
+    steps:
+      - name: 'Checkout Code'
+        uses: 'actions/checkout@v4'
+        with:
+          persist-credentials: 'false'
+      - name: 'Prepare prompt context'
+        shell: 'bash'
+        run: |-
+          mkdir -p .gemini
+          jq -n --arg title "${TITLE}" '{title: $title}' > .gemini/context.json
+        env:
+          TITLE: '${{ github.event.issue.title }}'
+      - name: 'Run Gemini CLI'
+        uses: 'google-github-actions/run-gemini-cli@v0'
+        with:
+          prompt: '/gemini-invoke'
